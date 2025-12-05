@@ -1,0 +1,39 @@
+---
+import { Icon } from 'astro-icon/components'
+
+import MainNav from './main-nav/index.astro'
+
+import { ImageSvg, UiButton, UiInput } from '@/shared/uikit'
+
+interface Props {
+  mod?: string
+}
+
+const { mod = '' } = Astro.props
+---
+
+<header class:list={['header', mod]}>
+  <div class="container w-full">
+    <div class="header__inner flex items-center py-2">
+      <a class="header__logo mr-7.5 flex" href="/">
+        <ImageSvg src="header-logo" alt="Логотип компании Agni" class="header__logo-icon h-15.5 w-25.5" />
+      </a>
+      <div class="header__menu flex items-center">
+        <UiButton as="button" variant="default" size="md" class="mr-5">
+          <Icon name="local:icon-catalog-menu" class="size-4" />
+          <span>Каталог</span>
+        </UiButton>
+        <MainNav className="mr-5" />
+        <UiInput
+          placeholder="Поиск по сайту"
+          attributes={{ id: 'search-input', name: 'search-input', type: 'search' }}
+          hasIcon
+          iconPosition="after"
+          className="w-89.5"
+        >
+          <Icon name="local:icon-search" class="size-4" class="absolute top-1/2 right-3.5 -translate-y-1/2" />
+        </UiInput>
+      </div>
+    </div>
+  </div>
+</header>

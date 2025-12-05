@@ -1,0 +1,149 @@
+---
+import TailwindButton from '@/components/TailwindButton/TailwindButton.astro'
+import TailwindCard from '@/components/TailwindCard/TailwindCard.astro'
+import Main from '@/layouts/Main.astro'
+---
+
+<Main title="Tailwind CSS v4 Demo">
+  <main class="px-md md:px-lg py-2xl mx-auto">
+    <section class="py-3 text-center">
+      <div class="container">
+        <h1
+          class="mb-md from-primary to-secondary bg-gradient-to-r bg-clip-text text-4xl font-bold text-transparent md:text-5xl"
+        >
+          🎨 Tailwind CSS v4
+        </h1>
+        <p class="mb-xl mx-auto max-w-2xl text-xl leading-relaxed text-gray-600">
+          Демонстрация возможностей Tailwind CSS v4 в проекте Astro v5
+        </p>
+        <div class="gap-md flex flex-wrap items-center justify-center">
+          <TailwindButton variant="primary" size="lg">Начать работу</TailwindButton>
+          <TailwindButton variant="outline" size="lg">Документация</TailwindButton>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-3">
+      <div class="container">
+        <h2 class="mb-2xl text-center text-3xl font-bold">Компоненты с Tailwind</h2>
+        <div class="gap-lg grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
+          <TailwindCard title="⚡ Быстрая разработка" hoverable>
+            Утилитарные классы Tailwind позволяют быстро создавать интерфейсы без написания кастомного CSS
+          </TailwindCard>
+          <TailwindCard title="🎨 Кастомизация" hoverable>
+            Легко настраиваемая система дизайна через tailwind.config.js с поддержкой ваших цветов и стилей
+          </TailwindCard>
+          <TailwindCard title="📱 Адаптивность" hoverable>
+            Встроенные брейкпоинты и модификаторы для создания отзывчивых дизайнов
+          </TailwindCard>
+          <TailwindCard title="🔧 v4 Новинки" hoverable>
+            Новый движок на основе Lightning CSS, улучшенная производительность и новые возможности
+          </TailwindCard>
+          <TailwindCard title="🤝 Совместимость" hoverable>
+            Отлично работает вместе с SCSS и другими инструментами стилизации
+          </TailwindCard>
+          <TailwindCard title="⚙️ Vite плагин" hoverable>
+            Нативная интеграция с Vite через @tailwindcss/vite для максимальной производительности
+          </TailwindCard>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-3">
+      <div class="container">
+        <h2 class="mb-2xl text-center text-3xl font-bold">Примеры кнопок</h2>
+        <div class="gap-md flex flex-wrap items-center justify-center">
+          <TailwindButton variant="primary" size="sm">Small Primary</TailwindButton>
+          <TailwindButton variant="primary" size="md">Medium Primary</TailwindButton>
+          <TailwindButton variant="primary" size="lg">Large Primary</TailwindButton>
+        </div>
+        <div class="gap-md mt-md flex flex-wrap items-center justify-center">
+          <TailwindButton variant="secondary" size="sm">Small Secondary</TailwindButton>
+          <TailwindButton variant="secondary" size="md">Medium Secondary</TailwindButton>
+          <TailwindButton variant="secondary" size="lg">Large Secondary</TailwindButton>
+        </div>
+        <div class="gap-md mt-md flex flex-wrap items-center justify-center">
+          <TailwindButton variant="outline" size="sm">Small Outline</TailwindButton>
+          <TailwindButton variant="outline" size="md">Medium Outline</TailwindButton>
+          <TailwindButton variant="outline" size="lg">Large Outline</TailwindButton>
+        </div>
+        <div class="gap-md mt-md flex flex-wrap items-center justify-center">
+          <TailwindButton variant="primary" disabled>Disabled Button</TailwindButton>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-3">
+      <div class="container">
+        <h2 class="mb-2xl text-center text-3xl font-bold">Утилитарные классы</h2>
+        <TailwindCard>
+          <div class="space-y-4">
+            <div class="bg-primary rounded-md p-4 text-white">
+              <code>bg-primary text-white rounded-md</code>
+            </div>
+            <div class="bg-secondary rounded-lg p-4 text-white">
+              <code>bg-secondary text-white rounded-lg</code>
+            </div>
+            <div class="bg-accent rounded-xl p-4 text-white">
+              <code>bg-accent text-white rounded-xl</code>
+            </div>
+            <div class="border-primary text-primary rounded-md border-2 p-4">
+              <code>border-2 border-primary text-primary</code>
+            </div>
+            <div class="rounded-md bg-white p-4 shadow-lg">
+              <code>shadow-lg bg-white rounded-md</code>
+            </div>
+          </div>
+        </TailwindCard>
+      </div>
+    </section>
+
+    <section class="py-3">
+      <div class="container">
+        <h2 class="mb-2xl text-center text-3xl font-bold">Адаптивный дизайн</h2>
+        <TailwindCard>
+          <div class="grid grid-cols-1 gap-4 text-center sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            <div class="bg-primary rounded-md p-4 text-white">
+              <div class="font-bold">xs</div>
+              <div class="text-sm">Default</div>
+            </div>
+            <div class="bg-secondary rounded-md p-4 text-white">
+              <div class="font-bold">sm</div>
+              <div class="text-sm">≥640px</div>
+            </div>
+            <div class="bg-accent rounded-md p-4 text-white">
+              <div class="font-bold">md</div>
+              <div class="text-sm">≥768px</div>
+            </div>
+            <div class="bg-primary rounded-md p-4 text-white">
+              <div class="font-bold">lg</div>
+              <div class="text-sm">≥1024px</div>
+            </div>
+          </div>
+          <p class="mt-4 text-center text-gray-600">
+            Измените размер окна браузера, чтобы увидеть адаптивную сетку в действии
+          </p>
+        </TailwindCard>
+      </div>
+    </section>
+
+    <section class="py-3 text-center">
+      <div class="container">
+        <h2 class="mb-md text-3xl font-bold">Готовы начать?</h2>
+        <p class="mb-xl mx-auto max-w-2xl text-gray-600">
+          Используйте Tailwind CSS v4 вместе с SCSS для максимальной гибкости в разработке
+        </p>
+        <div class="gap-md flex justify-center">
+          <TailwindButton variant="primary" size="lg">
+            <a href="/" class="text-white no-underline">← Вернуться на главную</a>
+          </TailwindButton>
+          <TailwindButton variant="outline" size="lg">
+            <a href="https://tailwindcss.com/docs" target="_blank" rel="noopener noreferrer" class="no-underline"
+              >Документация Tailwind</a
+            >
+          </TailwindButton>
+        </div>
+      </div>
+    </section>
+  </main>
+</Main>

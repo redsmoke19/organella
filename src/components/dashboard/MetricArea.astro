@@ -1,0 +1,218 @@
+---
+// Кликабельная область метрики (не карточка, а просто обведенная область)
+interface Props {
+  title: string
+  description: string
+  value: number
+  change: number
+  color: 'cyan' | 'yellow' | 'red'
+  href?: string
+}
+
+const { title, description, value, change, color, href = '#' } = Astro.props
+const isPositive = change >= 0
+---
+
+<a href={href} class={`metric-area metric-area--${color}`}>
+  <div class="metric-area__info">
+    <h3 class="metric-area__title">{title}</h3>
+    <p class="metric-area__description">{description}</p>
+  </div>
+
+  <div class="metric-area__stats">
+    <span class="metric-area__value">{value}</span>
+    <span class="metric-area__change">{isPositive ? '+' : ''}{change}</span>
+    <div class="metric-area__arrow">
+      {
+        isPositive ? (
+          <svg width="14" height="14" viewBox="15 15 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g filter="url(#filter0_d_54159_897)">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M23.0049 22.0678L25.5082 22.0678C25.679 22.0678 25.8174 21.9294 25.8174 21.7587C25.8174 21.6856 25.7915 21.6148 25.7442 21.559L21.5994 16.6606C21.4826 16.5225 21.3108 16.4428 21.1299 16.4428C20.9489 16.4428 20.7772 16.5225 20.6603 16.6606L16.5155 21.559C16.4683 21.6148 16.4424 21.6856 16.4424 21.7587C16.4424 21.9294 16.5808 22.0678 16.7515 22.0678L19.2549 22.0678L19.2549 26.2859C19.2549 26.5448 19.4647 26.7546 19.7236 26.7546L22.5361 26.7546C22.795 26.7546 23.0049 26.5448 23.0049 26.2859L23.0049 22.0678ZM24.4111 26.2859C24.4111 27.3214 23.5717 28.1609 22.5361 28.1609L19.7236 28.1609C18.6881 28.1609 17.8486 27.3214 17.8486 26.2859L17.8486 23.4741L16.7515 23.4741C15.8041 23.4741 15.0361 22.7061 15.0361 21.7587C15.0361 21.353 15.1799 20.9604 15.442 20.6506L19.5868 15.7523C19.9709 15.2984 20.5353 15.0366 21.1299 15.0366C21.7245 15.0366 22.2889 15.2984 22.673 15.7523L26.8177 20.6506C27.0798 20.9604 27.2236 21.353 27.2236 21.7587C27.2236 22.7061 26.4556 23.4741 25.5082 23.4741L24.4111 23.4741L24.4111 26.2859Z"
+                fill="currentColor"
+              />
+            </g>
+            <defs>
+              <filter
+                id="filter0_d_54159_897"
+                x="-0.000392914"
+                y="9.53674e-05"
+                width="42.2606"
+                height="43.1973"
+                filterUnits="userSpaceOnUse"
+                color-interpolation-filters="sRGB"
+              >
+                <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                <feColorMatrix
+                  in="SourceAlpha"
+                  type="matrix"
+                  values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                  result="hardAlpha"
+                />
+                <feOffset />
+                <feGaussianBlur stdDeviation="7.51826" />
+                <feComposite in2="hardAlpha" operator="out" />
+                <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 1 0 0 0 0 0.883333 0 0 0 0.3 0" />
+                <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_54159_897" />
+                <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_54159_897" result="shape" />
+              </filter>
+            </defs>
+          </svg>
+        ) : (
+          <svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M4.21875 6.09306L1.71539 6.09306C1.54466 6.09306 1.40625 6.23147 1.40625 6.4022C1.40625 6.47532 1.43217 6.54607 1.4794 6.60189L5.62419 11.5003C5.74106 11.6384 5.91282 11.7181 6.09375 11.7181C6.27468 11.7181 6.44644 11.6384 6.56331 11.5003L10.7081 6.60189C10.7553 6.54607 10.7812 6.47532 10.7812 6.4022C10.7812 6.23147 10.6428 6.09306 10.4721 6.09306L7.96875 6.09306L7.96875 1.875C7.96875 1.61612 7.75888 1.40625 7.5 1.40625L4.6875 1.40625C4.42862 1.40625 4.21875 1.61612 4.21875 1.875L4.21875 6.09306ZM2.8125 1.875C2.8125 0.839466 3.65197 -3.731e-07 4.6875 -3.27835e-07L7.5 -2.04897e-07C8.53553 -1.59633e-07 9.375 0.839465 9.375 1.875L9.375 4.68681L10.4721 4.68681C11.4195 4.68681 12.1875 5.45482 12.1875 6.4022C12.1875 6.80793 12.0437 7.20052 11.7816 7.51024L7.63682 12.4086C7.25276 12.8625 6.68833 13.1243 6.09375 13.1243C5.49917 13.1243 4.93474 12.8625 4.55068 12.4086L0.405885 7.51024C0.14381 7.20052 4.77276e-07 6.80793 4.95011e-07 6.4022C5.36423e-07 5.45482 0.768007 4.68681 1.71539 4.68681L2.8125 4.68681L2.8125 1.875Z"
+              fill="currentColor"
+            />
+          </svg>
+        )
+      }
+    </div>
+  </div>
+</a>
+
+<style lang="scss">
+  .metric-area {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.4rem;
+    padding: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.8rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-0.2rem);
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.3);
+    }
+
+    &__info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      width: 22.8rem;
+    }
+
+    &__title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      line-height: 1.6rem;
+      margin: 0;
+    }
+
+    &__description {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.2rem;
+      line-height: 1.6rem;
+      margin: 0;
+    }
+
+    &__stats {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    &__value {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 3.6rem;
+      line-height: 3.6rem;
+    }
+
+    &__change {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.6rem;
+      line-height: normal;
+      padding-bottom: 0.2rem;
+    }
+
+    &__arrow {
+      display: flex;
+      align-items: center;
+      padding-bottom: 0.2rem;
+    }
+
+    // Цветовые варианты
+    &--cyan {
+      .metric-area__title {
+        color: #34ead5;
+      }
+
+      .metric-area__description {
+        color: #34ead5;
+      }
+
+      .metric-area__value {
+        color: #34ead5;
+        text-shadow: 0 0 0.8163rem rgba(0, 255, 225, 0.3);
+      }
+
+      .metric-area__change {
+        color: #34ead5;
+        text-shadow: 0 0 0.8163rem rgba(0, 255, 225, 0.3);
+      }
+
+      .metric-area__arrow {
+        color: #34ead5;
+      }
+    }
+
+    &--yellow {
+      .metric-area__title {
+        color: #dac64f;
+      }
+
+      .metric-area__description {
+        color: #dac64f;
+      }
+
+      .metric-area__value {
+        color: #dac64f;
+        text-shadow: 0 0 0.8163rem rgba(255, 238, 111, 0.3);
+      }
+
+      .metric-area__change {
+        color: #dac64f;
+        text-shadow: 0 0 0.8163rem rgba(255, 238, 111, 0.3);
+      }
+
+      .metric-area__arrow {
+        color: #dac64f;
+      }
+    }
+
+    &--red {
+      .metric-area__title {
+        color: #e6617e;
+      }
+
+      .metric-area__description {
+        color: #e6617e;
+      }
+
+      .metric-area__value {
+        color: #e6617e;
+        text-shadow: 0 0 0.8163rem rgba(242, 103, 133, 0.5);
+      }
+
+      .metric-area__change {
+        color: #e6617e;
+        text-shadow: 0 0 0.8163rem rgba(242, 103, 133, 0.5);
+      }
+
+      .metric-area__arrow {
+        color: #e6617e;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+import { Icon } from 'astro-icon/components'
+
+import type { Props } from './types'
+
+import { inputVariants } from './index'
+
+import { cn } from '@/shared/utils/class-name'
+const {
+  size = 'md',
+  label,
+  placeholder,
+  hasIcon = false,
+  className,
+  attributes,
+  isTextarea = false,
+  iconPosition = 'after'
+} = Astro.props
+---
+
+<div>
+  <label class="relative flex">
+    {label && <span class="custom-input__label" set:text={label} />}
+    {
+      isTextarea ? (
+        <textarea
+          class:list={[cn(inputVariants({ size, hasIcon, iconPosition }), className)]}
+          placeholder={placeholder}
+          {...attributes}
+        />
+      ) : (
+        <input
+          class:list={[cn(inputVariants({ size, hasIcon, iconPosition }), className)]}
+          placeholder={placeholder}
+          {...attributes}
+        />
+      )
+    }
+    <slot />
+  </label>
+</div>

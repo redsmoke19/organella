@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets'
+import { filename } from 'pathe/utils'
+
+interface Props {
+  src: string
+  alt?: string
+  height?: number
+  width?: number
+  [key: string]: any
+}
+
+const { src, alt = 'Иконка', width, height, ...attrs } = Astro.props
+
+const imagesSvg = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/svg/**/*', {
+  eager: true
+})
+const images = Object.fromEntries(
+  Object.entries(imagesSvg).map(([key, value]: [string, any]) => [filename(key), value.default])
+)
+
+const imageSrc = images[src]
+
+if (!imageSrc) {
+  throw new Error(`Изображение "${src}" не найдено в /src/assets/images/svg/`)
+}
+
+// if (!width || !height) {
+//   throw new Error(`Для SVG изображения "${src}" необходимо указать width и height`)
+// }
+---
+
+<Image src={imageSrc} alt={alt} height={height} width={width} {...attrs} />

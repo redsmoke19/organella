@@ -1,0 +1,242 @@
+// Стили для дашборда
+// Размеры: 10px = 1rem
+
+// CSS переменные для цветов
+:root {
+  --color-cyan: #34ead5;
+  --color-cyan-rgb: 0, 255, 225;
+  --color-yellow: #dac64f;
+  --color-yellow-rgb: 255, 238, 111;
+  --color-red: #e6617e;
+  --color-red-rgb: 242, 103, 133;
+  --color-bg: #000000;
+}
+
+// Основной контейнер дашборда
+.dashboard {
+  position: relative;
+  width: 144rem;
+  height: 100vh;
+  background: var(--color-bg);
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+// Утилиты для glow эффектов
+.glow-cyan {
+  text-shadow: 0 0 0.8163rem rgba(var(--color-cyan-rgb), 0.84);
+}
+
+.glow-yellow {
+  text-shadow: 0 0 0.8163rem rgba(var(--color-yellow-rgb), 0.84);
+}
+
+.glow-red {
+  text-shadow: 0 0 0.8163rem rgba(var(--color-red-rgb), 0.84);
+}
+
+// Анимации для молекул
+@keyframes pulse-cyan {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0.5rem rgba(var(--color-cyan-rgb), 0.3));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 1.5rem rgba(var(--color-cyan-rgb), 0.6));
+  }
+}
+
+@keyframes pulse-yellow {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0.5rem rgba(var(--color-yellow-rgb), 0.3));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 1.5rem rgba(var(--color-yellow-rgb), 0.6));
+  }
+}
+
+@keyframes pulse-red {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0.5rem rgba(var(--color-red-rgb), 0.3));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 1.5rem rgba(var(--color-red-rgb), 0.6));
+  }
+}
+
+// Анимация для индикатора печати
+@keyframes typing {
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.message__typing {
+  animation: typing 1.5s ease-in-out infinite;
+}
+
+// Hover эффекты
+.metric-card {
+  &:hover {
+    .metric-card__value {
+      transform: scale(1.05);
+      transition: transform 0.3s ease;
+    }
+  }
+}
+
+// Backdrop blur для панелей
+.chat-panel,
+.drivers-table {
+  backdrop-filter: blur(1rem);
+  -webkit-backdrop-filter: blur(1rem);
+}
+
+// Скроллбар для всех элементов дашборда
+.dashboard {
+  ::-webkit-scrollbar {
+    width: 0.4rem;
+    height: 0.4rem;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0.2rem;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 0.2rem;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+  }
+}
+
+// Адаптация для Inter шрифта
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap');
+
+// body {
+//   margin: 0;
+//   padding: 0;
+//   font-family: 'Inter', sans-serif;
+//   -webkit-font-smoothing: antialiased;
+//   -moz-osx-font-smoothing: grayscale;
+// }
+
+// Утилиты для позиционирования
+.absolute {
+  position: absolute;
+}
+
+.relative {
+  position: relative;
+}
+
+// Flex утилиты
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-1 {
+  gap: 0.8rem;
+}
+
+.gap-2 {
+  gap: 1.6rem;
+}
+
+.gap-3 {
+  gap: 2.4rem;
+}
+
+// Цветовые утилиты
+.text-cyan {
+  color: var(--color-cyan);
+}
+
+.text-yellow {
+  color: var(--color-yellow);
+}
+
+.text-red {
+  color: var(--color-red);
+}
+
+.text-white {
+  color: #ffffff;
+}
+
+// Прозрачность
+.opacity-50 {
+  opacity: 0.5;
+}
+
+.opacity-60 {
+  opacity: 0.6;
+}
+
+.opacity-80 {
+  opacity: 0.8;
+}
+
+.opacity-85 {
+  opacity: 0.85;
+}
+
+// Transitions
+.transition-all {
+  transition: all 0.3s ease;
+}
+
+// Border radius
+.rounded-sm {
+  border-radius: 0.4rem;
+}
+
+.rounded {
+  border-radius: 0.8rem;
+}
+
+.rounded-lg {
+  border-radius: 2rem;
+}
+
+.rounded-xl {
+  border-radius: 2.4rem;
+}
+
+.rounded-full {
+  border-radius: 9999px;
+}

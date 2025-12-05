@@ -1,0 +1,21 @@
+---
+import RootLayout from '@/layouts/root.astro'
+import { Header, Footer } from '@/widgets/layout'
+import '@fontsource-variable/roboto'
+
+interface Props {
+  title: string
+  headerMod?: string
+}
+
+const { title, headerMod } = Astro.props
+---
+
+<RootLayout title={title}>
+  <Header mod={headerMod} />
+  <main>
+    <slot />
+  </main>
+  <Footer />
+  <slot name="modals" />
+</RootLayout>

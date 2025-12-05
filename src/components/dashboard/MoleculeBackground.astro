@@ -1,0 +1,139 @@
+---
+// Фоновая визуализация с молекулами из Figma
+// Используем изображения из localhost:3845
+const bgImage1 = 'http://localhost:3845/assets/06e3ed394f650466b2e0301ffa999b85a2d7a2b4.png'
+const bgImage2 = 'http://localhost:3845/assets/8f9686c18063a74c21b2ed096687b135e0e3b8a9.png'
+---
+
+<div class="molecule-background">
+  <!-- Большая фоновая визуализация молекул -->
+  <div class="molecule-background__container">
+    <!-- Фоновые изображения -->
+    <img src={bgImage1} alt="" class="molecule-background__img molecule-background__img--1" />
+    <img src={bgImage2} alt="" class="molecule-background__img molecule-background__img--2" />
+
+    <!-- Центральная оценка -->
+    <div class="molecule-background__score">
+      <span class="molecule-background__score-value">91</span>
+      <div class="molecule-background__score-change">
+        <span>+6</span>
+        <svg width="14" height="14" viewBox="15 15 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g filter="url(#filter0_d_54159_897)">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M23.0049 22.0678L25.5082 22.0678C25.679 22.0678 25.8174 21.9294 25.8174 21.7587C25.8174 21.6856 25.7915 21.6148 25.7442 21.559L21.5994 16.6606C21.4826 16.5225 21.3108 16.4428 21.1299 16.4428C20.9489 16.4428 20.7772 16.5225 20.6603 16.6606L16.5155 21.559C16.4683 21.6148 16.4424 21.6856 16.4424 21.7587C16.4424 21.9294 16.5808 22.0678 16.7515 22.0678L19.2549 22.0678L19.2549 26.2859C19.2549 26.5448 19.4647 26.7546 19.7236 26.7546L22.5361 26.7546C22.795 26.7546 23.0049 26.5448 23.0049 26.2859L23.0049 22.0678ZM24.4111 26.2859C24.4111 27.3214 23.5717 28.1609 22.5361 28.1609L19.7236 28.1609C18.6881 28.1609 17.8486 27.3214 17.8486 26.2859L17.8486 23.4741L16.7515 23.4741C15.8041 23.4741 15.0361 22.7061 15.0361 21.7587C15.0361 21.353 15.1799 20.9604 15.442 20.6506L19.5868 15.7523C19.9709 15.2984 20.5353 15.0366 21.1299 15.0366C21.7245 15.0366 22.2889 15.2984 22.673 15.7523L26.8177 20.6506C27.0798 20.9604 27.2236 21.353 27.2236 21.7587C27.2236 22.7061 26.4556 23.4741 25.5082 23.4741L24.4111 23.4741L24.4111 26.2859Z"
+              fill="currentColor"></path>
+          </g>
+          <defs>
+            <filter
+              id="filter0_d_54159_897"
+              x="-0.000392914"
+              y="9.53674e-05"
+              width="42.2606"
+              height="43.1973"
+              filterUnits="userSpaceOnUse"
+              color-interpolation-filters="sRGB"
+            >
+              <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+              <feColorMatrix
+                in="SourceAlpha"
+                type="matrix"
+                values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                result="hardAlpha"></feColorMatrix>
+              <feOffset></feOffset>
+              <feGaussianBlur stdDeviation="7.51826"></feGaussianBlur>
+              <feComposite in2="hardAlpha" operator="out"></feComposite>
+              <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 1 0 0 0 0 0.883333 0 0 0 0.3 0"></feColorMatrix>
+              <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_54159_897"></feBlend>
+              <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_54159_897" result="shape"></feBlend>
+            </filter>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style lang="scss">
+  .molecule-background {
+    position: absolute;
+    left: 2.8rem;
+    top: 6.6rem;
+    width: 80.7rem;
+    height: 68.9079rem;
+    overflow: hidden;
+    pointer-events: none;
+
+    &__container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    &__img {
+      position: absolute;
+      width: 79.0807rem;
+      height: 66.5746rem;
+      left: 1.498rem;
+      top: 1.498rem;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.8;
+      animation: float-slow 20s ease-in-out infinite;
+
+      &--1 {
+        mix-blend-mode: screen;
+        animation-delay: 0s;
+      }
+
+      &--2 {
+        mix-blend-mode: screen;
+        animation-delay: -5s;
+        animation-duration: 10s;
+      }
+    }
+
+    &__score {
+      position: absolute;
+      left: 36.9rem;
+      top: 36.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      pointer-events: auto;
+      align-items: end;
+    }
+
+    &__score-value {
+      font-family: 'Inter', sans-serif;
+      font-size: 6.5392rem;
+      line-height: 1;
+      font-weight: 400;
+      color: #34ead5;
+      text-shadow: 0 0 0.7425rem rgba(0, 255, 225, 0.84);
+    }
+
+    &__score-change {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.4rem 0.8rem 0.8rem 0.8rem;
+      border-radius: 0.4rem;
+      color: #34ead5;
+      text-shadow: 0 0 0.8163rem rgba(0, 255, 225, 0.84);
+      font-family: 'Inter', sans-serif;
+      font-size: 1.6rem;
+    }
+  }
+
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(5.5rem, -5.5rem) scale(1.1);
+    }
+  }
+</style>

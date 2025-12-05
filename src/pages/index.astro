@@ -1,0 +1,93 @@
+---
+import ChatPanel from '@/components/dashboard/ChatPanel.astro'
+import DashboardHeader from '@/components/dashboard/DashboardHeader.astro'
+import DriversTable from '@/components/dashboard/DriversTable.astro'
+import MetricArea from '@/components/dashboard/MetricArea.astro'
+import MoleculeBackground from '@/components/dashboard/MoleculeBackground.astro'
+import PerformanceChartSVG from '@/components/dashboard/PerformanceChartSVG.astro'
+
+import '../assets/styles/index.scss'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Organella Dashboard - Executive View</title>
+    <script type="module" src="/src/scripts/modules/init-dashboard.ts"></script>
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- Шапка -->
+      <DashboardHeader />
+
+      <!-- Фоновая визуализация с молекулами -->
+      <MoleculeBackground />
+
+      <!-- Кликабельные области метрик -->
+      <div style="position: absolute; left: 2.7rem; top: 8rem;">
+        <MetricArea
+          title="Operations Health"
+          description="Optimize workflows and telematics data"
+          value={98}
+          change={2}
+          color="cyan"
+          href="#operations"
+        />
+      </div>
+
+      <div style="position: absolute; left: 60.8rem; top: 8.2rem;">
+        <MetricArea
+          title="Driver Behavior"
+          description="Monitor driving patterns and event"
+          value={74}
+          change={2}
+          color="yellow"
+          href="#driver-behavior"
+        />
+      </div>
+
+      <div style="position: absolute; left: 2.8rem; top: 70.8rem;">
+        <MetricArea
+          title="Fleet Health"
+          description="Assess vehicle diagnostics and sensors"
+          value={21}
+          change={-12}
+          color="red"
+          href="#fleet"
+        />
+      </div>
+
+      <div style="position: absolute; left: 60.2rem; top: 70.8rem;">
+        <MetricArea
+          title="Driver Wellness"
+          description="Track health and fatigue signals"
+          value={92}
+          change={2}
+          color="cyan"
+          href="#wellness"
+        />
+      </div>
+
+      <!-- График производительности SVG -->
+      <PerformanceChartSVG />
+
+      <!-- Панель чата -->
+      <ChatPanel />
+
+      <!-- Таблица водителей -->
+      <!-- <DriversTable /> -->
+    </div>
+  </body>
+</html>
+
+<style lang="scss">
+  @import '../assets/styles/dashboard.scss';
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: #000000;
+  }
+</style>

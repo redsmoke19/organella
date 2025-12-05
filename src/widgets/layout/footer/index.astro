@@ -1,0 +1,78 @@
+---
+import { Icon } from 'astro-icon/components'
+
+import { FOOTER_COLS, BOTTOM_LIST, SOCIALS } from './constants'
+---
+
+<footer class="layout-footer max-md:p-7.5 max-sm:p-2.5 lg:p-10">
+  <div class="layout-footer__wrapper overflow-hidden rounded-2xl bg-[#F7F7F7] py-16 max-md:p-7.5 max-sm:p-5">
+    <div class="mx-auto flex w-full max-w-[133.2rem] flex-col gap-12.5 max-md:gap-7.5 max-sm:gap-5">
+      <div
+        class="layout-footer__top grid max-md:grid-cols-2 max-md:gap-y-6.5 max-sm:gap-y-5 lg:grid-cols-[repeat(4,_28rem)] lg:justify-between lg:gap-10"
+      >
+        {
+          FOOTER_COLS.map(({ title, items = [] }, index) => (
+            <div
+              class="layout-footer__col flex flex-col gap-5 text-xl max-md:pr-4 max-sm:gap-4 max-sm:pr-2 max-sm:text-sm max-sm:leading-[130%]"
+              class:list={[index === 2 && 'max-md:order-1']}
+            >
+              {title.map((item) =>
+                index === 0 ? (
+                  <a class="layout-footer__col-title link font-semibold" href="#" set:text={item} />
+                ) : (
+                  <span class="layout-footer__col-title font-semibold" set:text={item} />
+                )
+              )}
+              {!!items.length &&
+                items.map((item) => (
+                  <a class="layout-footer__col-title link text-[#33333380]" href="#" set:text={item} />
+                ))}
+            </div>
+          ))
+        }
+      </div>
+      <div class="layout-footer__bottom flex items-center max-md:flex-col max-md:gap-5 lg:gap-6">
+        <ul
+          class="layout-footer__bottom-list grid gap-10 rounded-xl bg-[#3333330D] px-10 py-7.5 text-lg max-md:grid-cols-2 max-md:gap-y-5 max-md:p-[2.5rem] max-sm:gap-x-5 max-sm:gap-y-[1.5rem] max-sm:p-[1.5rem] max-sm:text-sm max-sm:leading-[140%] lg:grid-cols-[_28rem_1fr_1fr_1fr]"
+        >
+          {
+            BOTTOM_LIST.map(({ text, link }, index) => (
+              <li class="layout-footer__bottom-text flex flex-col items-start">
+                <span set:text={text} />
+                {link && (
+                  <a
+                    class="text-primary transition-opacity hover:opacity-60 focus-visible:opacity-60"
+                    href={`mailto:${link}`}
+                    set:text={link}
+                  />
+                )}
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="layout-footer__social-list flex gap-3 max-sm:size-full max-sm:justify-between">
+          {
+            SOCIALS.map(({ icon, link }) => (
+              <li class="layout-footer__social-item text-white">
+                <a
+                  class="layout-footer__col-title hover:bg-primary focus-visible:bg-primary flex size-15 items-center justify-center rounded-xl bg-[#3333330D] transition-colors"
+                  href={link}
+                >
+                  <Icon name={`local:${icon}`} class="size-full" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div
+        class="layout-footer__copyright flex items-center justify-center text-center max-md:flex-col max-md:gap-3 max-sm:text-sm max-sm:leading-[120%] md:text-lg lg:gap-5"
+      >
+        <span class="text-[#33333399]">2025 © AGNI</span>
+        <span class="text-[#3333334D]"
+          >Публикация информации с сайта agni-tech.ru без разрешения запрещена. Все права защищены.</span
+        >
+      </div>
+    </div>
+  </div>
+</footer>

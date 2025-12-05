@@ -1,0 +1,20 @@
+---
+import { MAIN_NAV_ITEMS } from './constants'
+import type { MainNavItem, Props } from './types'
+
+const { className } = Astro.props
+---
+
+<nav class:list={['main-nav', className]}>
+  <ul class="main-nav__list flex items-center gap-x-5">
+    {
+      MAIN_NAV_ITEMS.map((item: MainNavItem) => (
+        <li class="main-nav__item">
+          <a href={item.link} class="main-nav__link text-base leading-none">
+            <span>{item.text}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

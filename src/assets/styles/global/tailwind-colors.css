@@ -1,0 +1,18 @@
+@theme {
+  --color-primary-alt: var(--color-primary-alt);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-text: var(--color-text);
+  --color-text-light: var(--color-text-light);
+  --color-background: var(--color-background);
+  --color-border: var(--color-border);
+  --color-quaternary: var(--color-quaternary);
+  --color-foreground: var(--color-foreground);
+  --color-white: var(--color-white);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-accent-foreground: var(--color-accent-foreground);
+  --color-destructive: var(--color-destructive);
+}

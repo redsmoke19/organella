@@ -1,0 +1,262 @@
+---
+// Панель чата URBN Coach
+---
+
+<div class="chat-panel">
+  <!-- Заголовок -->
+  <div class="chat-panel__header">
+    <h2 class="chat-panel__title">URBN Coach</h2>
+    <button class="chat-panel__close">
+      <svg width="1.6rem" height="1.6rem" viewBox="0 0 16 16" fill="none">
+        <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Сообщения -->
+  <div class="chat-panel__messages">
+    <!-- Сообщение пользователя 1 -->
+    <div class="message message--user">
+      <div class="message__bubble">
+        <p class="message__text">Who is the best driver today?</p>
+        <span class="message__time">12:30</span>
+      </div>
+    </div>
+
+    <!-- Ответ бота 1 -->
+    <div class="message message--bot">
+      <div class="message__bubble">
+        <p class="message__text">Ahmed</p>
+        <span class="message__time">12:30</span>
+      </div>
+    </div>
+
+    <!-- Сообщение пользователя 2 -->
+    <div class="message message--user">
+      <div class="message__bubble">
+        <p class="message__text">How can I improve my driver score?</p>
+        <span class="message__time">12:30</span>
+      </div>
+    </div>
+
+    <!-- Ответ бота 2 -->
+    <div class="message message--bot">
+      <div class="message__bubble">
+        <p class="message__text">
+          To improve your driver score, focus on being a smooth and attentive driver by avoiding harsh braking and
+          acceleration, staying within the speed limit, and keeping distractions like your phone to a minimum. Planning
+          your route and maintaining a safe following distance also help you react more smoothly and avoid sudden stops.
+        </p>
+        <span class="message__time">12:30</span>
+      </div>
+    </div>
+
+    <!-- Сообщение пользователя 3 -->
+    <div class="message message--user">
+      <div class="message__bubble">
+        <p class="message__text">Why has my overall performance decreaased?</p>
+        <span class="message__time">12:30</span>
+      </div>
+    </div>
+
+    <!-- Индикатор печати -->
+    <div class="message message--bot">
+      <div class="message__bubble message__bubble--typing">
+        <span class="message__typing">Typing...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Поле ввода -->
+  <div class="chat-panel__input">
+    <button class="input-button">
+      <svg class="input-button__icon-left" width="1.6rem" height="1.6rem" viewBox="0 0 16 16" fill="none">
+        <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+      </svg>
+      <span class="input-button__text">Ask a Question</span>
+      <svg class="input-button__icon-right" width="1.6rem" height="1.6rem" viewBox="0 0 16 16" fill="none">
+        <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+        ></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<style lang="scss">
+  .chat-panel {
+    position: absolute;
+    left: 101.6rem;
+    top: 7.6rem;
+    width: 40rem;
+    height: 81rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 2.4rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+
+    &__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0.8rem;
+    }
+
+    &__title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1.6rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin: 0;
+    }
+
+    &__close {
+      width: 1.6rem;
+      height: 1.6rem;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+
+    &__messages {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      overflow-y: auto;
+      flex: 1;
+      padding: 1rem 0;
+
+      &::-webkit-scrollbar {
+        width: 0.4rem;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 0.2rem;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 0.2rem;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.3);
+        }
+      }
+    }
+
+    &__input {
+      padding-top: 2rem;
+    }
+  }
+
+  .message {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    &--user {
+      align-items: flex-end;
+    }
+
+    &--bot {
+      align-items: flex-start;
+    }
+
+    &__bubble {
+      backdrop-filter: blur(2px);
+      padding: 0.9rem 1.6rem;
+      border-radius: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      max-width: 32.9rem;
+
+      .message--user & {
+        background: rgba(0, 255, 225, 0.22);
+        border-radius: 2rem 2rem 0.4rem 2rem;
+      }
+
+      .message--bot & {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 2rem 2rem 2rem 0.4rem;
+      }
+
+      &--typing {
+        width: 8rem;
+      }
+    }
+
+    &__text {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.3rem;
+      line-height: 1.8rem;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    &__time {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.1rem;
+      line-height: 1.8rem;
+      color: #ffffff;
+      opacity: 0.5;
+      text-align: center;
+    }
+
+    &__typing {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.1rem;
+      line-height: 1.8rem;
+      color: #ffffff;
+      opacity: 0.5;
+    }
+  }
+
+  .input-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 3.6rem;
+    padding: 0.9rem 1.6rem;
+    background: transparent;
+    border: none;
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    &__icon-left,
+    &__icon-right {
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    &__text {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.3rem;
+      line-height: 1.8rem;
+      color: #ffffff;
+      text-align: center;
+    }
+  }
+</style>
