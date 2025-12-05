@@ -12,6 +12,33 @@ const bgImage2 = 'http://localhost:3845/assets/8f9686c18063a74c21b2ed096687b135e
     <img src={bgImage1} alt="" class="molecule-background__img molecule-background__img--1" />
     <img src={bgImage2} alt="" class="molecule-background__img molecule-background__img--2" />
 
+    <!-- Большой зеленый круг с молекулами -->
+    <div class="molecule-circle">
+      <!-- PNG изображение большой молекулы из Figma -->
+      <img src="/big-molecule.png" alt="" class="molecule-circle__image" />
+
+      <!-- Молекулы внутри круга из Figma -->
+      <!-- Маленькая вытянутая зеленая молекула (левый верх) -->
+      <a href="#" class="molecule molecule--small-green" aria-label="Молекула 1">
+        <img src="/green-mol-2.png" alt="" />
+      </a>
+
+      <!-- Желтая молекула (правый верх) -->
+      <a href="#" class="molecule molecule--yellow" aria-label="Молекула 2">
+        <img src="/yellow-mol-1.png" alt="" />
+      </a>
+
+      <!-- Красная молекула (левый низ) -->
+      <a href="#" class="molecule molecule--red" aria-label="Молекула 3">
+        <img src="/red-mol-1.png" alt="" />
+      </a>
+
+      <!-- Большая зеленая молекула (правый низ) -->
+      <a href="#" class="molecule molecule--elongated-green" aria-label="Молекула 4">
+        <img src="/green-mol-1.png" alt="" />
+      </a>
+    </div>
+
     <!-- Центральная оценка -->
     <div class="molecule-background__score">
       <span class="molecule-background__score-value">91</span>
@@ -96,13 +123,15 @@ const bgImage2 = 'http://localhost:3845/assets/8f9686c18063a74c21b2ed096687b135e
 
     &__score {
       position: absolute;
-      left: 36.9rem;
-      top: 36.7rem;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
       display: flex;
       align-items: center;
       gap: 0.8rem;
       pointer-events: auto;
       align-items: end;
+      z-index: 3;
     }
 
     &__score-value {
@@ -124,6 +153,141 @@ const bgImage2 = 'http://localhost:3845/assets/8f9686c18063a74c21b2ed096687b135e
       text-shadow: 0 0 0.8163rem rgba(0, 255, 225, 0.84);
       font-family: 'Inter', sans-serif;
       font-size: 1.6rem;
+    }
+  }
+
+  // Большой зеленый круг с молекулами
+  .molecule-circle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 77rem; // Увеличено еще на ~15%
+    height: 76rem; // Увеличено еще на ~15%
+    pointer-events: none;
+    z-index: 2;
+
+    &__image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+  }
+
+  // Молекулы
+  .molecule {
+    position: absolute;
+    display: block;
+    cursor: pointer;
+    pointer-events: auto;
+    text-decoration: none;
+    transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    &:hover {
+      transform: scale(1.08);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    // Маленькая вытянутая зеленая молекула (левый верх)
+    &--small-green {
+      left: 21rem;
+      top: 20rem;
+      width: 16rem;
+      height: 11rem;
+
+      img {
+        animation: float-molecule-1 8s ease-in-out infinite;
+      }
+    }
+
+    // Желтая молекула (правий верх)
+    &--yellow {
+      right: 18rem;
+      top: 20rem;
+      width: 15rem;
+      height: 15rem;
+
+      img {
+        animation: float-molecule-2 10s ease-in-out infinite;
+      }
+    }
+
+    // Красная молекула (левый низ)
+    &--red {
+      left: 17rem;
+      bottom: 19rem;
+      width: 16rem;
+      height: 16rem;
+
+      img {
+        animation: float-molecule-3 9s ease-in-out infinite;
+      }
+    }
+
+    // Большая зеленая молекула (правый низ)
+    &--elongated-green {
+      right: 18rem;
+      bottom: 17rem;
+      width: 21rem;
+      height: 21rem;
+
+      img {
+        animation: float-molecule-4 11s ease-in-out infinite;
+      }
+    }
+  }
+
+  // Анимации параллакса для молекул
+  @keyframes float-molecule-1 {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate(-1rem, 1.5rem) rotate(2deg);
+    }
+  }
+
+  @keyframes float-molecule-2 {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate(1.5rem, -1rem) rotate(-3deg);
+    }
+  }
+
+  @keyframes float-molecule-3 {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate(-1.2rem, -1.8rem) rotate(3deg);
+    }
+  }
+
+  @keyframes float-molecule-4 {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate(1.8rem, 1.2rem) rotate(-2deg);
     }
   }
 
